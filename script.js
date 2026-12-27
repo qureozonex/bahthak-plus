@@ -49,6 +49,252 @@ var DATA = {
   }
 };
 
+/* ============ مواضيع المشروعات البحثية ============
+   المصدر: قائمة الأسئلة البحثية المقترحة لكل مادة الصادرة مع دليل المشروعات البحثية
+   للبكالوريا المصرية (وزارة التربية والتعليم، ديسمبر 2026).
+   القوائم منقولة كما نُشرت في فهارس المواد (شبابيك، أفرح) مع مراجعة عناوين كل مادة.
+   أي مادة مكتوب عليها pending معناها إن الوزارة ما نشرتش ليها قائمة مواضيع،
+   فالطالب بيكتب موضوعه بنفسه زي ما هو في ورقة المدرسة.
+   عشان تضيف قائمة مادة جديدة: ضيف مفتاح 'first::اسم المادة' أو 'second::اسم المادة'
+   وجوّاه groups، وامسح pending.
+*/
+var TOPICS = {
+  'second::اللغة العربية': {
+    groups: [{
+      label: '',
+      items: [
+        'التحول الرقمي والهوية',
+        'الذكاء الاصطناعي واللغة',
+        'العامية والفصحى في الإعلانات',
+        'الأدب وصورة المجتمع المصري',
+        'القراءة الناقدة',
+        'الخطأ اللغوي والفكر العلمي',
+        'البلاغة والخطاب الإعلامي التفاعلي',
+        'الحوار والمناظرة والتسامح',
+        'صورة الوطن في الشعر والنثر',
+        'رحلة البطل في الرواية'
+      ]
+    }]
+  },
+
+  'second::اللغة الأجنبية الأولى': {
+    groups: [{
+      label: '',
+      items: [
+        'History Told Through School Life — تاريخ المدرسة كما يرويه من عاشوه',
+        'Food as a Historical Archive — الطعام كأرشيف تاريخي',
+        'A School Day That Supports Sleep — يوم دراسي يحمي وقت النوم',
+        'A Calmer Examination Week — أسبوع امتحانات أقل ضغطًا',
+        'Movement Within a Crowded School — الحركة داخل مدرسة مزدحمة',
+        'The Reading Escape Room — غرفة الهروب القرائية',
+        'The Mini Arts Festival — مهرجان الفنون المصغّر',
+        'Choosing What to Share — اختيار ما نشاركه',
+        "Where a School's Electricity Goes — أين تذهب كهرباء المدرسة",
+        'Trees or Shade Structures — الأشجار أم المظلات'
+      ]
+    }]
+  },
+
+  'second::التاريخ': {
+    groups: [{
+      label: '',
+      items: [
+        'دور مصر في مساندة دول المغرب العربي واليمن',
+        'عوامل خروج العدوان الثلاثي من مصر',
+        'موقف بريطانيا وفرنسا من إعادة قناة السويس',
+        'أحمس الأول وطرد الهكسوس',
+        'دور مصر في مواجهة المغول',
+        'أثر ثورة ١٩١٩ على المجتمع المصري',
+        'أثر ثورة ١٩٥٢ على المجتمع المصري',
+        'الإرادة الشعبية ومواجهة الاحتلال البريطاني',
+        'أثر الحرب العالمية الأولى على مصر',
+        'تلاحم الشعب والجيش لاستعادة الأرض'
+      ]
+    }]
+  },
+
+  'second::الرياضيات': {
+    groups: [{
+      label: '',
+      items: [
+        'توظيف كثيرات الحدود والمقادير الكسرية في نمذجة وتحسين كفاءة نقل البيانات في الشبكات الرقمية',
+        'توظيف المتتابعات والمتسلسلات في نمذجة استهلاك الكهرباء وترشيد الطاقة',
+        'توظيف الأعداد المركبة والمعادلات التربيعية في نمذجة تغير الجهد الكهربائي وتحليل مخاطر تلف الأجهزة المنزلية والإلكترونية',
+        'توظيف معادلات المستقيمات والدوائر في النمذجة الرياضية لتحديد المواقع المثلى لأبراج الاتصالات وتحسين التغطية الجغرافية',
+        'توظيف الدوال المثلثية في النمذجة الرياضية لحركة أمواج البحر ودراسة تأثيرها في تآكل السواحل',
+        'توظيف الدوال الأسية واللوغاريتمات في بناء نموذج رياضي لتناقص تركيز دواء محدد في جسم المريض مع مرور الزمن',
+        'توظيف التكامل المحدد في النمذجة الرياضية لحساب الطاقة الكهربائية الناتجة عن الألواح الشمسية وتحليل تغير القدرة وتحديد فترات الإنتاج الأعلى',
+        'توظيف المتغيرات العشوائية والاحتمالات والقيمة المتوقعة والتباين في تحليل العلاقة بين عمر المريض واحتمالية نجاح نوع محدد من العمليات الجراحية أو حدوث مضاعفات خلال فترة زمنية محددة',
+        'توظيف التفاضل والتكامل في النمذجة الرياضية لتحسين كفاءة الري بالتنقيط وترشيد استهلاك المياه',
+        'توظيف كثيرات الحدود والمعادلات التربيعية في النمذجة الرياضية للفواصل الزمنية بين قمم النبضات في إشارات تخطيط القلب (ECG)'
+      ]
+    }]
+  },
+
+  'second::الفيزياء': {
+    groups: [{
+      label: '',
+      items: [
+        'المشية الاصطناعية وكفاءة الأطراف الصناعية (عزم القوة)',
+        'الطول المحوري للعين والعدسات المصححة',
+        'المجالات الكهرومغناطيسية وأداء شبكات الواي فاي',
+        'زاوية ميل شفرات توربينات الرياح والقوة الدافعة المستحثة',
+        'النطاقات الطيفية الشمسية والخلايا أحادية ومتعددة البلورات',
+        'طول البندول والكتلة والقدرة الكهربائية المتولدة',
+        'الشق المزدوج والحيود ومحزوز الحيود وقوة الفصل',
+        'الحركة والاحتكاك والتدحرج على السطوح المائلة',
+        'الجاذبية الأرضية والكواكب والأقمار الصناعية',
+        'العزل الصوتي باستخدام مستشعرات الهاتف الذكي'
+      ]
+    }]
+  },
+
+  'second::الكيمياء': {
+    groups: [
+      {
+        label: 'مشروعات المنهج (١٢)',
+        items: [
+          'تغيرات الحالة والحرارة الكامنة في اختيار مادة تبريد مناسبة لحفظ اللقاحات ونقلها للمناطق النائية',
+          'قوانين الغازات والضغوط الجزئية في أسطوانات الغوص وضغط إطارات السيارات',
+          'الخواص الجامعة للمحاليل وتصميم سائل تبريد مناسب لمحركات السيارات',
+          'الضغط الأسموزي والمحاليل الغروية في تحلية مياه البحر وتنقية المياه العكرة',
+          'بنية البلورات الأيونية',
+          'الإنثالبي وقانون هس وطاقة الرابطة',
+          'الخلايا الكهروكيميائية والبطاريات',
+          'التحلل الكهربائي وتطبيقاته',
+          'سرعة التفاعل والعوامل المؤثرة فيها',
+          'الاتزان الكيميائي ومبدأ لوشاتيليه',
+          'الاتزان الأيوني والمحاليل المنظمة',
+          'حاصل الإذابة واتزان الذوبانية'
+        ]
+      },
+      {
+        label: 'مشروعات تطبيقية (١٠)',
+        items: [
+          'تحليل جودة مياه الشرب المحلية ومقارنتها بالمواصفات القياسية',
+          'تصميم مرشح مائي طبيعي متعدد الطبقات',
+          'إنتاج الإيثانول الحيوي من المخلفات النباتية',
+          'كيمياء المنظفات وتأثيرها البيئي',
+          'معدل صدأ الحديد وطرق الحماية',
+          'تقدير فيتامين C في العصائر',
+          'كيمياء حفظ الأغذية الطبيعية',
+          'كيمياء التربة الزراعية',
+          'المؤشرات الطبيعية للحموضة',
+          'كيمياء البطاريات وإعادة التدوير'
+        ]
+      }
+    ]
+  },
+
+  'second::البرمجة والذكاء الاصطناعي': {
+    groups: [{
+      label: '',
+      items: [
+        'قانون مور وطاقة الخوادم',
+        'الحوسبة الطرفية والمدن الذكية',
+        'التسلسل الهيكلي لتقنيات الذكاء الاصطناعي',
+        'المراجعة البشرية وأخطاء الذكاء الاصطناعي',
+        'تنوع البيانات والتحيز في الذكاء الاصطناعي التوليدي',
+        'آليات التشفير والمصادقة وتأمين الاتصال عبر الإنترنت',
+        'الصلاحيات الأقل وحماية الملفات المدرسية',
+        'عزل الجهاز المصاب وانتشار الفيروس',
+        'الهيكلية ثلاثية الطبقات وحماية البيانات',
+        'تصميم تجربة المستخدم والتحسين التكراري'
+      ]
+    }]
+  },
+
+  'second::المحاسبة': {
+    groups: [{
+      label: '',
+      items: [
+        'تصميم الدورة المحاسبية لنشاط تجاري صغير',
+        'إعداد القوائم المالية المبسطة لمنشأة فردية',
+        'تبويب وتصنيف عناصر المركز المالي',
+        'التسويات الجردية في نهاية الفترة (المصروفات المستحقة والمدفوعة مقدمًا والإهلاك والديون المعدومة)',
+        'حساب وتسجيل إهلاك الأصول غير المتداولة بطريقة القسط الثابت',
+        'إعداد مذكرة تسوية البنك',
+        'المحاسبة عن الخصم التجاري والخصم النقدي في عمليات الشراء والبيع',
+        'اتفاقية الشراكة وتوزيع الأرباح والخسائر بين الشركاء',
+        'تسويات الأرباح بين الشركاء: فائدة رأس المال ورواتب الشركاء وجدول التوزيع النهائي',
+        'الشهرة عند انضمام شريك جديد أو انسحاب شريك'
+      ]
+    }]
+  },
+
+  'second::إدارة الأعمال': {
+    groups: [{
+      label: '',
+      items: [
+        'دراسة خلق القيمة وتلبية احتياجات العملاء',
+        'دراسة دور منظمة الأعمال في المجتمع وأثر قراراتها',
+        'اختيار الهيكل القانوني الأنسب لمشروع صغير',
+        'مقارنة فرص نمو المشروعات الصغيرة وتحدياتها',
+        'تحليل التوازن بين أهداف المنظمة ومصالح أصحاب المصلحة',
+        'تقييم الأخلاقيات والمسؤولية الاجتماعية في قرار تجاري',
+        'تحليل البيئة الداخلية وأثرها في قدرة المنظمة على التكيف',
+        'تحليل تأثير العوامل الخارجية باستخدام PESTEL',
+        'دراسة أساليب القيادة وأثرها في أداء فريق العمل',
+        'تحليل فاعلية اتخاذ القرار وتطبيق وظائف الإدارة'
+      ]
+    }]
+  },
+
+  'second::علم النفس': {
+    groups: [{
+      label: '',
+      items: [
+        'تأثير مقاطع الفيديو القصيرة على مدى الانتباه والتحصيل الدراسي للمراهقين',
+        'الاحتراق الدراسي وضغوط الامتحانات لدى طلاب المرحلة الثانوية: الأسباب واستراتيجيات المواجهة',
+        'التنمر الإلكتروني وآثاره النفسية والاجتماعية على المراهقين',
+        'دور الأنشطة الرياضية والفنية في تعزيز الصحة النفسية وتعديل المزاج لدى الطلاب',
+        'تأثير القدوة والمؤثرين الرقميين على تشكيل القيم والهوية لدى الشباب',
+        'التنشئة الأسرية وأثر أساليب المعاملة الوالدية في تنمية الاستقلالية والثقة بالنفس',
+        'سيكولوجية الشائعات الرقمية وسبل مواجهتها بالوعي النقدي',
+        'العمل التطوعي ودوره في تنمية الانتماء والمسؤولية المجتمعية لدى طلاب الثانوي',
+        'التسويف الأكاديمي «المماطلة»: دوافعه النفسية وحلوله السلوكية',
+        'التكيف الاجتماعي لطلاب المرحلة الثانوية مع نظام البكالوريا والمسارات التخصصية'
+      ]
+    }]
+  },
+
+  'second::اللغة الأجنبية الثانية': {
+    groups: [
+      {
+        label: 'فرنساوي (١٠ مواضيع)',
+        items: [
+          'يوميات صباحي — Mon journal du matin',
+          'سوبر ماركت أم سوق شعبي؟ — Supermarché ou souk ?',
+          'هل يتغير ستايلي مع المناسبة؟ — Mon style change-t-il avec l’occasion ?',
+          'يوم عمل أم نهاية أسبوع؟ — Jour de travail ou week-end ?',
+          'صورة تُحفظ أكثر؟ — Une image pour mieux retenir ?',
+          'كيف نصل إلى الأثر؟ — Comment aller au monument ?',
+          'الطقس وأنشطتنا — Il fait beau, il pleut… et nous ?',
+          'بلاستيك أقل في الفصل — Moins de plastique en classe',
+          'شاشة أقل مساءً — Moins d’écran le soir',
+          'أي مهنة لغدٍ؟ — Quel métier pour demain ?'
+        ]
+      },
+      {
+        label: 'ألماني',
+        pending: true,
+        note: 'قائمة مواضيع الألماني مش منشورة كاملة — اكتب موضوعك زي ما هو في ورقة المدرسة (مثال منشور: مشروع «أهرامات الجيزة — Die Pyramiden von Gizeh»).'
+      }
+    ]
+  },
+
+  /* ===== أولى بكالوريا: الوزارة لسه ما نشرتش قوايم مواضيع ليها ===== */
+  'first::اللغة العربية': { pending: true },
+  'first::التربية الدينية': { pending: true },
+  'first::اللغة الأجنبية الأولى': { pending: true },
+  'first::الرياضيات': { pending: true },
+  'first::العلوم المتكاملة': { pending: true },
+  'first::الفلسفة والمنطق': { pending: true },
+  'first::التاريخ': { pending: true }
+};
+
+var TOPIC_PENDING_NOTE = 'الوزارة نشرت قوايم مواضيع المشروعات لثانية بكالوريا في ديسمبر ٢٠٢٦، وأولى بكالوريا لسه مفيش ليها قايمة منشورة. اكتب موضوع المشروع زي ما هو مكتوب في ورقة المدرسة.';
+
 var NAME_ORD = ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس'];
 var STORAGE_KEY = 'bahthak_orders';
 var THEME_KEY = 'bahthak_theme';
@@ -59,6 +305,7 @@ var state = {
   year: null,
   yearLabel: '',
   subjects: [],
+  topics: {},
   activePath: 'all',
   searchQuery: '',
   students: 0,
@@ -204,6 +451,7 @@ function applyTheme(theme) {
 
 /* ============ الخطوات ============ */
 function goStep(n) {
+  if (n >= 4 && topicsReadyCount() !== state.subjects.length) n = 3;
   state.step = n;
   if (n > state.maxStep) state.maxStep = n;
 
@@ -219,12 +467,13 @@ function goStep(n) {
   });
 
   var fill = $('stepper-fill');
-  if (fill) fill.style.width = ((n - 1) / 3 * 100) + '%';
+  if (fill) fill.style.width = ((n - 1) / 4 * 100) + '%';
 
   var grid = $('workbench-grid');
-  if (grid) grid.classList.toggle('is-done-step', n === 4);
+  if (grid) grid.classList.toggle('is-done-step', n === 5);
 
-  if (n === 3) fillSummary();
+  if (n === 3) renderTopics();
+  if (n === 4) fillSummary();
   updateLiveSummary();
 
   if (panel) {
@@ -240,7 +489,7 @@ function goStep(n) {
 document.querySelectorAll('.step-item').forEach(function (btn) {
   btn.addEventListener('click', function () {
     var target = Number(btn.dataset.step);
-    if (target <= state.maxStep && state.step !== 4) {
+    if (target <= state.maxStep && state.step !== 5) {
       goStep(target);
     }
   });
@@ -250,6 +499,7 @@ document.querySelectorAll('.step-item').forEach(function (btn) {
 function selectYear(yearKey) {
   if (state.year && state.year !== yearKey) {
     state.subjects = [];
+    state.topics = {};
   }
   state.year = yearKey;
   state.yearLabel = DATA[yearKey].name;
@@ -449,10 +699,14 @@ function priceText() {
 function toggleSubject(name) {
   var i = state.subjects.indexOf(name);
   if (i === -1) state.subjects.push(name);
-  else state.subjects.splice(i, 1);
+  else {
+    state.subjects.splice(i, 1);
+    if (state.topics[name]) delete state.topics[name];
+  }
   syncChipStates();
   updatePickBar();
-  if (state.step === 3) fillSummary();
+  if (state.step === 3) renderTopics();
+  if (state.step === 4) fillSummary();
 }
 
 function updatePickBar() {
@@ -486,6 +740,267 @@ function fillSummary() {
   $('sum-price').textContent = priceText();
   var payAmt = $('pay-amount-val');
   if (payAmt) payAmt.textContent = totalPrice() + ' جنيه';
+  fillTopicRows($('sum-topics'), state.subjects);
+}
+
+/* ============ خطوة الموضوع ============ */
+function topicKey(subject) { return state.year + '::' + subject; }
+
+function topicInfo(subject) { return TOPICS[topicKey(subject)] || null; }
+
+function topicValue(subject) {
+  var t = state.topics[subject];
+  return t && t.value ? t.value : '';
+}
+
+function topicsReadyCount() {
+  return state.subjects.filter(function (s) { return !!topicValue(s); }).length;
+}
+
+function buildTopicGroup(sub, group) {
+  var g = document.createElement('div');
+  g.className = 'topic-group';
+
+  if (group.pending) {
+    var note = document.createElement('p');
+    note.className = 'topic-note';
+    note.textContent = group.note || TOPIC_PENDING_NOTE;
+    g.appendChild(note);
+    return g;
+  }
+
+  if (group.label) {
+    var lb = document.createElement('p');
+    lb.className = 'topic-group-label';
+    lb.textContent = group.label;
+    g.appendChild(lb);
+  }
+
+  var list = document.createElement('div');
+  list.className = 'topic-list';
+
+  group.items.forEach(function (item, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'topic-opt';
+    b.dataset.topic = item;
+
+    var num = document.createElement('span');
+    num.className = 'topic-opt-n mono';
+    num.textContent = String(i + 1);
+
+    var txt = document.createElement('span');
+    txt.className = 'topic-opt-t';
+    txt.textContent = item;
+
+    var chk = document.createElement('span');
+    chk.className = 'topic-opt-check';
+    chk.innerHTML = '<i class="fas fa-check"></i>';
+
+    b.appendChild(num);
+    b.appendChild(txt);
+    b.appendChild(chk);
+
+    b.addEventListener('click', function () {
+      var cur = state.topics[sub];
+      if (cur && cur.mode === 'list' && cur.value === item) {
+        delete state.topics[sub];
+      } else {
+        state.topics[sub] = { mode: 'list', value: item };
+      }
+      syncTopicUI(sub);
+      updateTopicBar();
+    });
+
+    list.appendChild(b);
+  });
+
+  g.appendChild(list);
+  return g;
+}
+
+function buildTopicBlock(sub, index) {
+  var info = topicInfo(sub);
+  var wrap = document.createElement('div');
+  wrap.className = 'topic-block';
+  wrap.dataset.subject = sub;
+
+  var head = document.createElement('div');
+  head.className = 'topic-head';
+
+  var n = document.createElement('span');
+  n.className = 'topic-n mono';
+  n.textContent = String(index + 1);
+
+  var title = document.createElement('h3');
+  title.className = 'topic-subject';
+  title.textContent = sub;
+
+  var total = 0;
+  if (info && info.groups) {
+    info.groups.forEach(function (g) { if (g.items) total += g.items.length; });
+  }
+
+  var badge = document.createElement('span');
+  badge.className = 'topic-badge' + (total ? '' : ' is-free');
+  badge.textContent = total ? (total + ' موضوع') : 'اكتب موضوعك';
+
+  head.appendChild(n);
+  head.appendChild(title);
+  head.appendChild(badge);
+  wrap.appendChild(head);
+
+  if (info && info.groups) {
+    info.groups.forEach(function (group) { wrap.appendChild(buildTopicGroup(sub, group)); });
+  } else {
+    var note = document.createElement('p');
+    note.className = 'topic-note';
+    note.textContent = (info && info.note) || TOPIC_PENDING_NOTE;
+    wrap.appendChild(note);
+  }
+
+  var cur = state.topics[sub];
+  var freeMode = !info || !info.groups || (cur && cur.mode === 'free');
+
+  var free = document.createElement('div');
+  free.className = 'topic-free';
+
+  var input = document.createElement('input');
+  input.type = 'text';
+  input.className = 'topic-free-input';
+  input.placeholder = 'اكتب موضوع المشروع زي ما هو مكتوب في ورقة المدرسة';
+  input.value = cur && cur.mode === 'free' ? cur.value : '';
+  input.hidden = !freeMode;
+
+  input.addEventListener('input', function () {
+    var v = input.value.trim();
+    if (v) {
+      state.topics[sub] = { mode: 'free', value: v };
+    } else if (state.topics[sub] && state.topics[sub].mode === 'free') {
+      delete state.topics[sub];
+    }
+    syncTopicUI(sub, input);
+    updateTopicBar();
+  });
+
+  if (info && info.groups) {
+    var toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'topic-free-toggle' + (freeMode ? ' is-open' : '');
+    toggle.innerHTML = '<i class="fas fa-pen"></i> <span>موضوعي مش في القائمة؟ اكتبه</span>';
+    toggle.addEventListener('click', function () {
+      var opening = input.hidden;
+      input.hidden = !opening;
+      toggle.classList.toggle('is-open', opening);
+      if (opening) {
+        try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
+      }
+    });
+    free.appendChild(toggle);
+  }
+
+  free.appendChild(input);
+  wrap.appendChild(free);
+  return wrap;
+}
+
+function syncTopicUI(sub, skipInput) {
+  var cur = state.topics[sub];
+  document.querySelectorAll('.topic-block').forEach(function (block) {
+    if (block.dataset.subject !== sub) return;
+
+    block.querySelectorAll('.topic-opt').forEach(function (b) {
+      b.classList.toggle('is-on', !!cur && cur.mode === 'list' && cur.value === b.dataset.topic);
+    });
+
+    var input = block.querySelector('.topic-free-input');
+    if (input && input !== skipInput) {
+      if (cur && cur.mode === 'free') {
+        if (input.value.trim() !== cur.value) input.value = cur.value;
+      } else {
+        input.value = '';
+      }
+    }
+  });
+}
+
+function renderTopics() {
+  var box = $('topic-blocks');
+  if (!box) return;
+  box.innerHTML = '';
+
+  if (!state.subjects.length) {
+    var empty = document.createElement('p');
+    empty.className = 'empty-search';
+    empty.textContent = 'اختار مادة الأول عشان تظهرلك مواضيعها.';
+    box.appendChild(empty);
+    updateTopicBar();
+    return;
+  }
+
+  state.subjects.forEach(function (sub, i) { box.appendChild(buildTopicBlock(sub, i)); });
+  updateTopicBar();
+}
+
+function updateTopicBar() {
+  var total = state.subjects.length;
+  var ready = topicsReadyCount();
+  var box = $('topic-count');
+  var hint = $('topic-hint');
+  var btn = $('go-pay2');
+
+  if (box) {
+    if (!total) {
+      box.textContent = 'مفيش مواد مختارة';
+    } else if (ready === total) {
+      box.innerHTML = 'كل المواضيع اتحددت — <b>' + total + '</b> مادة جاهزة';
+    } else {
+      box.innerHTML = '<b>' + ready + '</b> من <b>' + total + '</b> مواضيع اتحددت';
+    }
+  }
+
+  if (hint) {
+    hint.textContent = (total && ready === total)
+      ? 'جاهز للمتابعة للدفع'
+      : 'اختار موضوع واحد لكل مادة عشان تكمّل';
+  }
+
+  if (btn) btn.disabled = !total || ready !== total;
+  updateLiveSummary();
+}
+
+var topicPayBtn = $('go-pay2');
+if (topicPayBtn) {
+  topicPayBtn.addEventListener('click', function () {
+    if (!state.subjects.length || topicsReadyCount() !== state.subjects.length) return;
+    fillSummary();
+    goStep(4);
+  });
+}
+
+function topicFor(order, subject) {
+  if (order && order.topics) {
+    for (var i = 0; i < order.topics.length; i++) {
+      if (order.topics[i].subject === subject) return order.topics[i].topic || '';
+    }
+  }
+  return '';
+}
+
+function fillTopicRows(box, subjects) {
+  if (!box) return;
+  box.innerHTML = '';
+  subjects.forEach(function (s) {
+    var row = document.createElement('div');
+    row.className = 'topic-mini-row';
+    var n = document.createElement('b');
+    n.textContent = s;
+    var t = document.createElement('span');
+    t.textContent = topicValue(s) || '—';
+    row.appendChild(n);
+    row.appendChild(t);
+    box.appendChild(row);
+  });
 }
 
 /* ============ الملخص الجانبي الحي ============ */
@@ -520,11 +1035,30 @@ function updateLiveSummary() {
         rm.innerHTML = '<i class="fas fa-xmark"></i>';
         rm.addEventListener('click', function () {
           toggleSubject(sub);
-          if (state.subjects.length === 0 && state.step === 3) goStep(2);
+          if (state.subjects.length === 0 && state.step >= 3) goStep(2);
         });
         pill.appendChild(name);
         pill.appendChild(rm);
         chipsWrap.appendChild(pill);
+      });
+    }
+  }
+
+  var lt = $('live-topics');
+  if (lt) {
+    lt.innerHTML = '';
+    var picked = state.subjects.filter(function (s) { return !!topicValue(s); });
+    if (!picked.length) {
+      var emT = document.createElement('span');
+      emT.className = 'live-empty';
+      emT.textContent = 'اختار الموضوع من الخطوة 3';
+      lt.appendChild(emT);
+    } else {
+      picked.forEach(function (s) {
+        var pill = document.createElement('span');
+        pill.className = 'live-chip live-topic-chip';
+        pill.textContent = s + ': ' + topicValue(s);
+        lt.appendChild(pill);
       });
     }
   }
@@ -541,17 +1075,19 @@ function updateLiveSummary() {
 
   var cYear = $('chk-year');
   var cSub = $('chk-sub');
+  var cTopic = $('chk-topic');
   var cStu = $('chk-stu');
   var cPay = $('chk-pay');
   if (cYear) cYear.classList.toggle('is-ok', !!state.year);
   if (cSub) cSub.classList.toggle('is-ok', state.subjects.length > 0);
+  if (cTopic) cTopic.classList.toggle('is-ok', state.subjects.length > 0 && topicsReadyCount() === state.subjects.length);
   if (cStu) cStu.classList.toggle('is-ok', namesOk);
   if (cPay) cPay.classList.toggle('is-ok', payOk);
 }
 
 $('go-pay').addEventListener('click', function () {
   if (!state.subjects.length) return;
-  fillSummary();
+  renderTopics();
   goStep(3);
 });
 
@@ -907,6 +1443,7 @@ $('confirm').addEventListener('click', async function () {
     year: state.yearLabel,
     subject: state.subjects.join('، '),
     subjects: state.subjects.slice(),
+    topics: state.subjects.map(function (s) { return { subject: s, topic: topicValue(s) }; }),
     total: totalPrice(),
     students: studentNames(),
     shotUrl: shotUrl,
@@ -928,7 +1465,7 @@ $('confirm').addEventListener('click', async function () {
     showToast('تم تجهيز طلبك بنجاح!');
   }
 
-  goStep(4);
+  goStep(5);
   startCountdown();
 });
 
@@ -996,6 +1533,22 @@ function fillDone(o) {
     : (o.total + ' جنيه');
   $('out-count').textContent = o.students.length + ' طلاب';
 
+  var outTopics = $('out-topics');
+  if (outTopics) {
+    outTopics.innerHTML = '';
+    (o.topics || []).forEach(function (row) {
+      var line = document.createElement('div');
+      line.className = 'topic-mini-row';
+      var nm = document.createElement('b');
+      nm.textContent = row.subject;
+      var tx = document.createElement('span');
+      tx.textContent = row.topic || '—';
+      line.appendChild(nm);
+      line.appendChild(tx);
+      outTopics.appendChild(line);
+    });
+  }
+
   var box = $('out-names');
   box.innerHTML = '';
   o.students.forEach(function (n, i) {
@@ -1022,11 +1575,14 @@ function fillDone(o) {
 function waMessage(o) {
   var shot = o.shotUrl ? ('🖼️ *سكرين التحويل:*\n' + o.shotUrl) : '🖼️ *سكرين التحويل:* (هبعته في الشات)';
   var names = o.students.map(function (n, i) { return (i + 1) + '. ' + n; }).join('\n');
-  var subjectsList = (o.subjects || []).map(function (x, i) { return (i + 1) + '. ' + x; }).join('\n');
+  var subjectsList = (o.subjects || []).map(function (x, i) {
+    var t = topicFor(o, x);
+    return (i + 1) + '. ' + x + (t ? (' — الموضوع: ' + t) : '');
+  }).join('\n');
   return '🔔 *طلب مشروع جديد*\n\n' +
     '📋 *رقم الطلب:* ' + o.id + '\n' +
     '🎓 *السنة:* ' + o.year + '\n' +
-    '📚 *المواد:*\n' + subjectsList + '\n' +
+    '📚 *المواد والمواضيع:*\n' + subjectsList + '\n' +
     '👥 *الطلاب:*\n' + names + '\n\n' +
     '💰 *السعر:* ' + o.total + ' جنيه (' + CONFIG.pricePerSubject + ' × ' + (o.subjects ? o.subjects.length : 1) + ')\n' +
     '📱 *هاتف التحويل:* ' + o.phone + '\n\n' +
@@ -1065,6 +1621,7 @@ $('again').addEventListener('click', function () {
     year: null,
     yearLabel: '',
     subjects: [],
+    topics: {},
     activePath: 'all',
     searchQuery: '',
     students: 0,
@@ -1169,6 +1726,10 @@ function renderHistory() {
     sub.className = 'h-sub';
     sub.textContent = o.subject || (o.subjects || []).join('، ');
 
+    var tp = document.createElement('p');
+    tp.className = 'h-topics';
+    tp.textContent = (o.topics || []).map(function (t) { return t.subject + ': ' + t.topic; }).join(' • ');
+
     var bot = document.createElement('div');
     bot.className = 'h-bot';
     var pr = document.createElement('strong');
@@ -1199,6 +1760,7 @@ function renderHistory() {
     card.appendChild(top);
     card.appendChild(yr);
     card.appendChild(sub);
+    if (tp.textContent) card.appendChild(tp);
     card.appendChild(bot);
     body.appendChild(card);
   });

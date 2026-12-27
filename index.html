@@ -161,10 +161,14 @@
       </button>
       <button class="step-item" type="button" data-step="3" disabled>
         <span class="n mono">3</span>
-        <span class="t">الدفع</span>
+        <span class="t">الموضوع</span>
       </button>
       <button class="step-item" type="button" data-step="4" disabled>
         <span class="n mono">4</span>
+        <span class="t">الدفع</span>
+      </button>
+      <button class="step-item" type="button" data-step="5" disabled>
+        <span class="n mono">5</span>
         <span class="t">التأكيد</span>
       </button>
     </nav>
@@ -241,7 +245,7 @@
               <span class="pick-hint" id="pick-hint">اختار مادة واحدة على الأقل للمتابعة</span>
             </div>
             <button class="btn btn-accent" id="go-pay" type="button" disabled>
-              <span>كمّل الطلب</span>
+              <span>كمّل لاختيار الموضوع</span>
               <i class="fas fa-arrow-left"></i>
             </button>
           </div>
@@ -252,11 +256,38 @@
           </button>
         </section>
 
-        <!-- خطوة 3: الطلاب والدفع -->
+        <!-- خطوة 3: الموضوع -->
         <section class="panel" id="step-3" aria-labelledby="s3-title">
           <div class="panel-head">
             <span class="panel-kicker mono">STEP 03</span>
-            <h2 class="panel-title" id="s3-title">تفاصيل الطلاب والدفع</h2>
+            <h2 class="panel-title" id="s3-title">اختار موضوع المشروع</h2>
+            <p class="panel-sub">كل مادة ليها مواضيعها — اختار <strong>موضوع واحد</strong> لكل مادة اخترتها</p>
+          </div>
+
+          <div id="topic-blocks"></div>
+
+          <div class="pick-bar">
+            <div class="pick-info">
+              <span class="pick-count" id="topic-count">مفيش مواضيع مختارة</span>
+              <span class="pick-hint" id="topic-hint">اختار موضوع واحد لكل مادة عشان تكمّل</span>
+            </div>
+            <button class="btn btn-accent" id="go-pay2" type="button" disabled>
+              <span>كمّل للدفع</span>
+              <i class="fas fa-arrow-left"></i>
+            </button>
+          </div>
+
+          <button class="btn btn-quiet back" type="button" data-back="2">
+            <i class="fas fa-arrow-right"></i>
+            <span>رجوع لاختيار المواد</span>
+          </button>
+        </section>
+
+        <!-- خطوة 4: الطلاب والدفع -->
+        <section class="panel" id="step-4" aria-labelledby="s4-title">
+          <div class="panel-head">
+            <span class="panel-kicker mono">STEP 04</span>
+            <h2 class="panel-title" id="s4-title">تفاصيل الطلاب والدفع</h2>
             <p class="panel-sub">سجّل أسماء المجموعة، حوّل المبلغ، وارفع سكرين التحويل</p>
           </div>
 
@@ -285,6 +316,7 @@
           <div class="receipt mobile-summary">
             <div class="receipt-row"><span>السنة</span><b id="sum-year">—</b></div>
             <div class="receipt-row"><span>المواد</span><b id="sum-subject">—</b></div>
+            <div class="receipt-row topics-row"><span>المواضيع</span><div class="topics-mini" id="sum-topics"></div></div>
             <div class="receipt-row total"><span>الإجمالي المطلوب</span><b id="sum-price">50 جنيه</b></div>
           </div>
 
@@ -370,14 +402,14 @@
             <p class="hint" id="load-hint">بنرفع صورة التحويل... <strong class="mono" id="bar-pct">0%</strong></p>
           </div>
 
-          <button class="btn btn-quiet back" type="button" data-back="2">
+          <button class="btn btn-quiet back" type="button" data-back="3">
             <i class="fas fa-arrow-right"></i>
-            <span>رجوع لاختيار المواد</span>
+            <span>رجوع لاختيار الموضوع</span>
           </button>
         </section>
 
-        <!-- خطوة 4: التأكيد -->
-        <section class="panel" id="step-4" aria-labelledby="s4-title">
+        <!-- خطوة 5: التأكيد -->
+        <section class="panel" id="step-5" aria-labelledby="s5-title">
           <div class="done">
             <div class="done-ico" aria-hidden="true">
               <svg viewBox="0 0 56 56" width="56" height="56" fill="none">
@@ -386,7 +418,7 @@
               </svg>
             </div>
             <span class="panel-kicker mono ok-kicker">ORDER READY</span>
-            <h2 class="panel-title" id="s4-title">طلبك جاهز — باقي خطوة واحدة</h2>
+            <h2 class="panel-title" id="s5-title">طلبك جاهز — باقي خطوة واحدة</h2>
             <p class="panel-sub">ابعت الطلب على واتساب عشان نبدأ شغل على مشروعك فوراً</p>
 
             <div class="ticket">
@@ -406,6 +438,7 @@
               <div class="receipt ticket-body">
                 <div class="receipt-row"><span>السنة</span><b id="out-year">—</b></div>
                 <div class="receipt-row"><span>المواد</span><b id="out-subject">—</b></div>
+                <div class="receipt-row topics-row"><span>المواضيع</span><div class="topics-mini" id="out-topics"></div></div>
                 <div class="receipt-row"><span>عدد الطلاب</span><b id="out-count">—</b></div>
                 <div class="receipt-row names-row">
                   <span>أسماء الطلاب</span>
@@ -471,6 +504,13 @@
           </div>
 
           <div class="live-group">
+            <span class="live-label">المواضيع المختارة</span>
+            <div class="live-chips" id="live-topics">
+              <span class="live-empty">اختار الموضوع من الخطوة 3</span>
+            </div>
+          </div>
+
+          <div class="live-group">
             <span class="live-label">عدد الطلاب</span>
             <strong class="live-val" id="live-students">لم يُحدد (3–5)</strong>
           </div>
@@ -478,6 +518,7 @@
           <div class="live-checklist">
             <div class="chk" id="chk-year"><i class="fas fa-circle-check"></i><span>السنة الدراسية</span></div>
             <div class="chk" id="chk-sub"><i class="fas fa-circle-check"></i><span>مادة واحدة على الأقل</span></div>
+            <div class="chk" id="chk-topic"><i class="fas fa-circle-check"></i><span>موضوع لكل مادة</span></div>
             <div class="chk" id="chk-stu"><i class="fas fa-circle-check"></i><span>أسماء الطلاب رباعية</span></div>
             <div class="chk" id="chk-pay"><i class="fas fa-circle-check"></i><span>التحويل ورقم الموبايل</span></div>
           </div>
@@ -498,7 +539,7 @@
         <div class="tl-card">
           <span class="tl-n mono">01</span>
           <h3>اختار وادفع</h3>
-          <p>اختار السنة والمواد، حوّل 50 جنيه لكل مادة على فودافون كاش، وارفع صورة التحويل.</p>
+          <p>اختار السنة والمادة والموضوع، حوّل 50 جنيه لكل مادة على فودافون كاش، وارفع صورة التحويل.</p>
         </div>
         <div class="tl-card">
           <span class="tl-n mono">02</span>
@@ -551,7 +592,7 @@
           <span>إيه اللي محتاج أبعته؟</span>
           <span class="faq-plus" aria-hidden="true"><i class="fas fa-plus"></i></span>
         </button>
-        <div class="faq-a"><div class="faq-a-in"><p>السنة، المواد، ولو المدرس حدد موضوع أو أسئلة للمشروع ابعتها معاك.</p></div></div>
+        <div class="faq-a"><div class="faq-a-in"><p>السنة، المواد، والموضوع اللي اخترته — ولو المدرس حدد أسئلة أو عناصر معينة للمشروع ابعتها معاك.</p></div></div>
       </div>
     </div>
   </section>
